@@ -32,7 +32,7 @@ dependencies = [
     "eth-ape>=0.8.50,<0.9",
     "ethpm-types>=0.6.28,<0.7",
     "evmchains>=0.1,<0.2",
-    "hexbytes>=1.2,<2",
+    "hexbytes>=1.2,<3",
     "pydantic>=2.10,<3",
     "requests>=2.28.1,<3",
 ]
