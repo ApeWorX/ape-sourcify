@@ -19,9 +19,9 @@ jobs:
       - uses: astral-sh/setup-uv@v7
         with:
           python-version: "3.10"
-      - run: uv run --locked --group lint ruff check .
-      - run: uv run --locked --group lint ruff format --check .
-      - run: uv run --locked --group lint mdformat --check README.md CONTRIBUTING.md
+      - run: uv run --group lint ruff check .
+      - run: uv run --group lint ruff format --check .
+      - run: uv run --group lint mdformat --check README.md CONTRIBUTING.md
 
   type-check:
     runs-on: ubuntu-latest
@@ -32,7 +32,7 @@ jobs:
       - uses: astral-sh/setup-uv@v7
         with:
           python-version: "3.10"
-      - run: uv run --locked --group lint mypy ape_sourcify
+      - run: uv run --group lint mypy ape_sourcify
 
   test:
     strategy:
@@ -51,9 +51,9 @@ jobs:
       # ape test loads pandas/numpy; eth-ape pins numpy<2 which has no
       # cp313/cp314 Windows wheels, so the sdist build crashes on those jobs.
       - if: runner.os != 'Windows'
-        run: uv run --locked --group test ape test
+        run: uv run --group test ape test
       - if: runner.os == 'Windows'
-        run: uv run --locked --group test pytest -p no:ape_test
+        run: uv run --group test pytest -p no:ape_test
 
   build:
     runs-on: ubuntu-latest
@@ -63,4 +63,4 @@ jobs:
           fetch-depth: 0
       - uses: astral-sh/setup-uv@v7
       - run: uv build
-      - run: uv run --locked --group release twine check dist/*
+      - run: uv run --group release twine check dist/*
