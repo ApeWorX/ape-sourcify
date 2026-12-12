@@ -174,18 +174,18 @@ installed.
 
 ```bash
 uv sync --all-groups
-uv run --locked ape test
-uv run --locked ruff check .
-uv run --locked ruff format --check .
-uv run --locked mypy ape_sourcify
+uv run ape test
+uv run ruff check .
+uv run ruff format --check .
+uv run mypy ape_sourcify
 uv build
-uv run --locked --group release twine check dist/*
+uv run --group release twine check dist/*
 ```
 
 Live production checks are opt-in:
 
 ```bash
-uv run --locked ape test -m live -o addopts=""
+uv run ape test -m live -o addopts=""
 ```
 
 ## License

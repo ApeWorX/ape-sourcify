@@ -8,7 +8,7 @@ Contributions are welcome. Please open an issue before making a large behavioral
 git clone https://github.com/ApeWorX/ape-sourcify.git
 cd ape-sourcify
 uv sync --all-groups
-uv run --locked pre-commit install
+uv run pre-commit install
 ```
 
 ## Validation
@@ -16,12 +16,12 @@ uv run --locked pre-commit install
 Before opening a pull request, run:
 
 ```bash
-uv run --locked pytest
-uv run --locked ruff check .
-uv run --locked ruff format --check .
-uv run --locked mypy ape_sourcify
+uv run pytest
+uv run ruff check .
+uv run ruff format --check .
+uv run mypy ape_sourcify
 uv build
-uv run --locked --group release twine check dist/*
+uv run --group release twine check dist/*
 ```
 
 Tests must not depend on production Sourcify unless marked `live`. Use small response fixtures for
